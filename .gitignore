@@ -1,0 +1,122 @@
+# ===========================================
+# Virtual Environments
+# ===========================================
+cctv_env/
+env/
+venv/
+ENV/
+.venv/
+
+# ===========================================
+# Python
+# ===========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ===========================================
+# IDEs
+# ===========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ===========================================
+# Data & Evidence (CONTAINS SENSITIVE DATA)
+# ===========================================
+# All data directories - NEVER commit face images, alerts, evidence
+data/
+!.gitkeep  # Keep directory structure but not contents
+
+# ===========================================
+# ML Models (Large files, auto-downloaded)
+# ===========================================
+models/
+*.pt
+*.onnx
+*.pth
+*.ckpt
+
+# ===========================================
+# Model Cache (HuggingFace, etc.)
+# ===========================================
+~/.cache/
+.cache/
+.huggingface/
+*.bin  # Model weights
+
+# ===========================================
+# vLLM / Ollama Cache
+# ===========================================
+/root/.cache/
+/root/.cache/huggingface/
+
+# ===========================================
+# Temporary Files
+# ===========================================
+temp_frames/
+tmp/
+*.tmp
+*.log
+
+# ===========================================
+# Images (Captured frames)
+# ===========================================
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp
+*.webp
+
+# ===========================================
+# Testing
+# ===========================================
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# ===========================================
+# Jupyter
+# ===========================================
+.ipynb_checkpoints/
+*.ipynb
+
+# ===========================================
+# Environment Variables
+# ===========================================
+.env
+.env.local
+*.pem
+*.key
+
+# ===========================================
+# Keep directory structure only
+# ===========================================
+# Add these empty files to preserve directory structure in git
+# data/whitelist/.gitkeep
+# data/reference/.gitkeep
+# models/.gitkeep
