@@ -1,0 +1,38 @@
+services:
+  vllm:
+    image: vllm/vllm-openai:latest
+    container_name: sleeplessguard-vllm
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - CUDA_VISIBLE_DEVICES=0
+      - VLLM_VISION_BACKEND=torch
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/root/.cache/huggingface
+    ipc: host
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    command: [
+      "--model", "/root/.cache/huggingface/Qwen3-VL-2B-Instruct",
+      "--host", "0.0.0.0",
+      "--port", "8000",
+      "--max-model-len", "4096",
+      "--gpu-memory-utilization", "0.7",
+      "--enable-prefix-caching",
+      "--dtype", "half",
+      "--enforce-eager",
+      "--max-num-batched-tokens", "1024"
+    ]
